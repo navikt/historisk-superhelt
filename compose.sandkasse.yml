@@ -19,7 +19,7 @@ services:
       start_period: 10s
 
   kafka:
-    image: confluentinc/cp-kafka:8.2.0
+    image: confluentinc/cp-kafka:8.4.1
     ports:
       - "127.0.0.1:${SANDBOX_KAFKA_PORT:-29092}:9093"
     environment:
