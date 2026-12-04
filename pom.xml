@@ -18,7 +18,7 @@
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
         <java.version>25</java.version>
-        <springdoc.version>3.2.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
     </properties>
     <modules>
         <module>libs</module>
