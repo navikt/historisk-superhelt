@@ -1,6 +1,7 @@
 name: Bygg og deploy main
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -28,6 +29,7 @@ jobs:
       checks: write
       pull-requests: write
   deploy_dev:
+    if: github.event_name == 'workflow_dispatch' # Skrur av test i påvente av kassering
     needs:
       - build
       - e2e
@@ -52,6 +54,7 @@ jobs:
           IMAGE: ${{ needs.build.outputs.image }}
           TELEMETRY: ${{ needs.build.outputs.telemetry }}
   deploy_prod:
+    if: github.event_name == 'workflow_dispatch' # Skrur av prod i påvente av kassering
     needs:
       - build
       - deploy_dev

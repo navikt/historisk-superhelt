@@ -1,6 +1,7 @@
 name: Bygg, test og deploy pdfgen
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -83,7 +84,7 @@ jobs:
 
   build:
     needs: [test]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: "Bygg pdfgen"
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -104,6 +105,7 @@ jobs:
           docker_context: ./pdfgen
 
   deploy_dev:
+    if: github.event_name == 'workflow_dispatch' # Skrur av test i påvente av kassering
     needs: [build]
     name: "Deploy til dev"
     runs-on: ubuntu-latest
@@ -124,6 +126,7 @@ jobs:
           TELEMETRY: ${{ needs.build.outputs.telemetry }}
 
   deploy_prod:
+    if: github.event_name == 'workflow_dispatch' # Skrur av prod i påvente av kassering tillater manuell deploy
     needs: [build, deploy_dev]
     name: "Deploy til prod"
     runs-on: ubuntu-latest
